@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dracula">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5/themes.css" rel="stylesheet" type="text/css" />
+    <title>Character Creator</title>
+</head>
+<body>
+
+<h1 class="text-primary text-2xl font-bold p-4">Character Creator</h1>
+
+<main class="grid grid-cols-1 gap-4 p-4 place-items-center">
+    <form th:action="@{/character}" th:object="${character}" method="post" class="w-full max-w-md bg-base-200 p-6 rounded-lg shadow">
+        <h2 class="text-secondary font-bold text-xl mb-4">New Character</h2>
+
+        <fieldset class="fieldset mb-4">
+            <legend class="fieldset-legend">Name</legend>
+            <input th:field="*{name}" th:errorclass="input-error" type="text" class="input input-bordered w-full" />
+            <p class="label text-error" th:errors="*{name}"></p>
+        </fieldset>
+
+        <fieldset class="fieldset mb-4">
+            <legend class="fieldset-legend">Species</legend>
+            <input th:field="*{species}" th:errorclass="input-error" type="text" class="input input-bordered w-full" />
+            <p class="label text-error" th:errors="*{species}"></p>
+        </fieldset>
+
+        <fieldset class="fieldset mb-4">
+            <legend class="fieldset-legend">Starting Level</legend>
+            <input th:field="*{startingLevel}" th:errorclass="input-error" type="number" min="1" class="input input-bordered w-full" />
+            <p class="label text-error" th:errors="*{startingLevel}"></p>
+        </fieldset>
+
+        <fieldset class="fieldset mb-4">
+            <legend class="fieldset-legend">Special Abilities</legend>
+            <input th:field="*{specialAbilities}" th:errorclass="input-error" type="text" class="input input-bordered w-full" />
+            <p class="label text-error" th:errors="*{specialAbilities}"></p>
+        </fieldset>
+
+        <fieldset class="fieldset mb-4">
+            <legend class="fieldset-legend">Bio</legend>
+            <textarea th:field="*{bio}" th:errorclass="textarea-error" class="textarea textarea-bordered w-full"></textarea>
+            <p class="label text-error" th:errors="*{bio}"></p>
+        </fieldset>
+
+        <fieldset class="fieldset mb-4">
+            <legend class="fieldset-legend">Creation Date</legend>
+            <input th:field="*{creationDate}" th:errorclass="input-error" type="date" class="input input-bordered w-full" />
+            <p class="label text-error" th:errors="*{creationDate}"></p>
+        </fieldset>
+
+        <div class="flex justify-between mt-6">
+            <a href="/character/list" class="btn btn-neutral">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+    </form>
+</main>
+
+</body>
+</html>
